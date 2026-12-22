@@ -2,9 +2,61 @@
 <style>
 :root{--ink:#253831;--paper:#faf9f4;--line:#283b3226}*{box-sizing:border-box}body{height:100dvh;margin:0;color:var(--ink);font:14px Arial,sans-serif;background:radial-gradient(ellipse at 52% 34%,#fcfbf7,#edeae1);overflow:hidden}canvas{position:fixed;inset:0;cursor:grab;z-index:0}canvas:active{cursor:grabbing}header,footer,aside,nav,section,button,div{display:flex;align-items:center}header,footer{position:fixed;left:4%;right:4%;justify-content:space-between;pointer-events:none}header{top:30px}footer{bottom:36px;align-items:end}button,nav,section{pointer-events:auto}button{background:none;border:0;color:inherit;font:500 14px Arial;cursor:pointer;justify-content:center;gap:8px;height:44px;min-width:44px;border-radius:30px;padding:0 17px}button:hover{background:#dddcd4}button[aria-pressed=true]{color:white;background:var(--ink)}svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}nav,section,header>button{background:var(--paper);border:1px solid var(--line);border-radius:40px;box-shadow:0 3px 9px #34251007}nav{position:absolute;left:50%;transform:translateX(-50%);padding:4px}nav button{width:110px}aside{gap:12px;font:26px Georgia;letter-spacing:-1px}aside svg{width:43px;height:43px;stroke-width:1.2}section{padding:4px}section button{padding:0}small{font:11px monospace;letter-spacing:1.7px}h1{font:normal clamp(30px,3vw,54px) Georgia;letter-spacing:-.04em;margin:9px 0 0}div{gap:24px}article{position:fixed;bottom:43px;left:50%;transform:translateX(-50%);color:#5b635e;font-size:13px;white-space:nowrap}dialog{color:inherit;background:var(--paper);border:none;border-radius:20px;padding:32px;width:min(450px,92vw);line-height:1.55}dialog::backdrop{background:#16231d66}dialog button{background:var(--ink);color:white}h2{font:30px Georgia;margin:0}button[hidden]{display:none}
 @media(max-width:1190px){article{display:none}}@media(max-width:760px){header{top:16px}aside{font-size:21px;gap:6px}aside svg{width:34px}nav{top:60px}footer{bottom:24px;display:grid;gap:20px}footer>section{position:fixed;bottom:24px;right:4%}div{flex-direction:column-reverse;align-items:start;gap:18px}section{padding:1px}section button{min-width:41px}header>button{padding:0 12px}}
+nav button:last-child{width:136px}
+#tour,.walking article,.walking footer{display:none}
+.walking #tour{display:block}
+.walking header,.walking #tour{user-select:none;-webkit-user-select:none}
+.walking header{z-index:1}
+.walking aside{color:white;text-shadow:0 1px 4px #19221980}
+.walking aside svg{filter:drop-shadow(0 1px 4px #19221980)}
+.walking canvas{touch-action:none}
+.walking #tour:before{content:'';position:fixed;inset:0;background:linear-gradient(#101b2244,transparent 23%,transparent 74%,#111b2159);pointer-events:none}
+#motion,#hints,#locator,#tourTools{position:fixed;color:white}
+#motion{left:4%;bottom:max(30px,env(safe-area-inset-bottom));flex-direction:column;gap:11px;text-shadow:0 1px 4px #0008;pointer-events:none}
+#pad{width:126px;aspect-ratio:1;border-radius:50%;background:#12291f66;border:1px solid #ffffffa6;touch-action:none;box-shadow:0 4px 24px #15161322;justify-content:center;cursor:move;pointer-events:auto}
+#pad svg{width:100%;height:100%;pointer-events:none}
+#pad i{position:absolute;width:43px;height:43px;border-radius:100%;background:var(--paper);box-shadow:0 2px 12px #0004;pointer-events:none}
+#hints,#locator,#tourTools{background:#fbfaf4f2;box-shadow:0 3px 16px #1f1c1422;color:var(--ink)}
+#hints{bottom:40px;left:50%;transform:translateX(-50%);font-size:13px;white-space:nowrap;padding:13px 20px;gap:10px;border-radius:30px;pointer-events:none;transition:opacity .3s}
+#locator{right:4%;bottom:91px;width:192px;padding:9px 9px 0;display:block;border-radius:16px}
+#plan{width:100%;height:auto;display:block;pointer-events:none}
+#locator label{position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 5px;height:43px}
+#locator label:focus-within{outline:2px solid var(--ink)}
+#rooms{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+#tourTools{right:4%;bottom:29px;gap:0;border-radius:28px;padding:2px}
+#tourTools button{padding:0}
+@media(max-width:900px){nav button{width:89px;padding:0 8px}nav button:last-child{width:116px}aside{font-size:20px;gap:5px}aside svg{width:30px}#hints span{display:none}}
+@media(max-width:760px){#locator{width:152px;bottom:max(22px,env(safe-area-inset-bottom));padding:7px 7px 0}#tourTools{bottom:calc(max(22px,env(safe-area-inset-bottom)) + 132px)}#hints{bottom:auto;top:145px;padding:10px 15px}#motion{bottom:max(22px,env(safe-area-inset-bottom))}#pad{width:110px}#motion small{font-size:10px}}
+@media(max-width:359px){nav button{width:79px;font-size:13px}nav button:last-child{width:108px}aside{font-size:17px}header>button{font-size:12px;padding:0 8px}#locator{width:136px;font-size:12px}#tourTools{bottom:151px}}
+@media(max-height:530px) and (orientation:landscape){header{top:10px}nav{top:0}aside{font-size:0}header>button{font-size:0;gap:0;padding:0}#locator{width:145px;bottom:16px}#motion{bottom:16px}#pad{width:95px}#tourTools{bottom:16px;right:calc(4% + 156px)}#hints{top:78px;bottom:auto}footer{bottom:10px}article{display:none}}
+#pad,#tourTools,#hints{flex-direction:row;align-items:center}
+#plan{stroke:none}
+#pad{position:relative}
+#pad i{top:50%;left:50%;margin:-21.5px 0 0 -21.5px}
+#pad svg{position:absolute;inset:0}
+#hints{z-index:1}
+#tourTools{gap:0}
+@media(max-width:760px){#hints{left:50%;transform:translateX(-50%)}}
 </style>
-<header><aside><svg viewBox="0 0 40 40"><path d="M3 34V16L19 6l17 10v18H3M11 34V17L24 9M19 34V21l10-6v19"/></svg>Gable House</aside><nav><button>Exterior</button><button>Interior</button></nav><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>Model notes</button></header>
+<header><aside><svg viewBox="0 0 40 40"><path d="M3 34V16L19 6l17 10v18H3M11 34V17L24 9M19 34V21l10-6v19"/></svg>Gable House</aside><nav><button>Exterior</button><button>Interior</button><button id="walk">Walkthrough</button></nav><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7v.4"/></svg>Model notes</button></header>
 <footer><div><section><button title="Previous view"></button><button title="Next view"></button></section><span><small id=num></small><h1></h1></span></div><section><button title="Zoom in"></button><button title="Zoom out"></button><button title="Reset view"></button><button title="Fullscreen"></button></section></footer>
 <article>Drag to orbit　 ·　 Right-drag to pan　 ·　 Scroll to zoom</article>
-<dialog><h2>About the model</h2><p><b>From the drawings</b><br>42′ × 21′2″ detached home with two bedrooms, 1½ baths, a 17′9″ × 6′2″ porch and a 6-in-12 main roof. The living area is vaulted. The bedrooms have 8′ ceilings.</p><p><b>Interpretation</b><br>The interior removes the roof, ceilings, porch, doors and glass for visibility. Trim, window heights, roof intersections and fixtures are approximate. Wood tones, colors, furniture, planting, path and sunlight illustrate one possible treatment. The base does not represent the lot.</p><p><b>Navigation</b><br>Drag to orbit. Right-drag or slide two fingers to pan. Scroll or pinch to zoom. The circular arrow restores the selected view.</p><button>Close</button></dialog>
-<script src="./view.js"></script></html>
+<dialog><h2>About the model</h2><p><b>From the drawings</b><br>42′ × 21′2″ detached home with two bedrooms, 1½ baths, a 17′9″ × 6′2″ porch and a 6-in-12 main roof. The living area is vaulted. The bedrooms have 8′ ceilings.</p><p><b>Interpretation</b><br>The Interior cutaway removes the roof, ceilings, porch, doors and glass for visibility. Trim, window heights, roof intersections and fixtures are approximate. Wood tones, colors, furniture, planting, path and sunlight illustrate one possible treatment. The base does not represent the lot.</p><p><b>Walkthrough</b><br>Drag the pad to walk and drag the scene to look around. You can also use WASD to walk and arrow keys to look. Select the room name under the map to jump. Eye height is set to 5′4″. Interior doors are open. The vaulted peak is 13′2″. Fixtures, lighting and the view through the windows are illustrative.</p><p><b>Navigation</b><br>Drag to orbit. Right-drag or slide two fingers to pan. Scroll or pinch to zoom. The circular arrow restores the selected view.</p><button>Close</button></dialog>
+<main id="tour">
+ <div id="motion" role="group" aria-label="Walk controls">
+  <div id="pad" aria-label="Drag to move, or use WASD" role="group">
+   <svg viewBox="0 0 100 100"><path d="M44 16l6-5 6 5M44 84l6 5 6-5M16 44l-5 6 5 6M84 44l5 6-5 6"/></svg><i></i>
+  </div><small>DRAG TO WALK</small>
+ </div>
+ <div id="hints">Drag the view to look around <span> · &nbsp; WASD to move</span></div>
+ <div id="locator">
+  <svg id="plan" viewBox="-1 -1 44 23.17" aria-label="Your position in the house">
+   <rect width="42" height="21.17" fill="#dadacf" rx=".32"/>
+   <path d="M0 0H42V21.17H0ZM16.66 21.17V7.75M16.66 4.25V3.83H19.18M21.85 3.83H25.22V6M25.22 8.68V10.67M18.68 3.83V8.23M16.66 8.23H22.28M22.28 3.83V10.67H25.7M28.9 0V2.52M28.9 5.18V6.7M28.9 9.38V21.17M28.9 5.94H38.57M37.23 0V5.94M28.9 10.67H28.36" stroke="#58635b" stroke-width=".36"/>
+   <g id="pin"><path d="M0 0L-3.1 -5Q0 -7 3.1 -5Z" fill="#bd5c30" opacity=".45"/><circle r="1.15" fill="#b74819" stroke="#fff" stroke-width=".38"/></g>
+  </svg>
+  <label><strong id="roomLabel"></strong><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="rooms" aria-label="Jump to room"></select></label>
+ </div>
+ <div id="tourTools"><button title="Return to entrance" aria-label="Return to entrance"></button><button title="Walkthrough fullscreen" aria-label="Walkthrough fullscreen"></button></div>
+</main>
+<script src="./view.js?v=2"></script></html>
